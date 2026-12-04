@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Family Roommate · Vitalis Family guide
 
-## Getting Started
+A working prototype for **Vitalis Woonzorg Groep**, made in the Fontys ICT Human Centered Design industry project.
 
-First, run the development server:
+Family members of Vitalis residents say (or type) what is hard for their loved one. The guide suggests care aids that fit her stage of dementia, shows how one works, and lets them ask the care team for a trial.
+
+**Live:** https://family-roommate.vercel.app
+
+## What it does
+
+- **Talk or type:** the browser's speech recognition turns what you say into text; keyword matching picks one of 8 topics.
+- **One question:** "Does she still do most daily things on her own?" reorders the aids by dementia stage.
+- **18 aids:** 3 from Vitalis (Tessa, Medido, dementia calendar) and 15 aid types from the [Vilans Hulpmiddelenwijzer](https://www.hulpmiddelenwijzer.nl/), rewritten in English. Aids Vitalis has not confirmed are marked "Ask the care team".
+- **Safe by design:** medical questions are never answered; they go to the care team.
+- **The walk:** a 3D scroll scene through every aid, inspired by Cartier's "Into the Wild" page.
+- **Test mode:** a built-in panel records which screens a participant reaches and when, to measure the project's quality criteria. Results are on `/results`. Add `?test=0` to the URL to hide the panel.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Check the code with `npx tsc --noEmit` and `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What it holds |
+|---|---|
+| `src/lib/content.ts` | Every text, topic, aid, source and the topic matching |
+| `src/lib/testlog.ts` | Test sessions: storing and summarising them |
+| `src/components/FamilyGuide.tsx` | The guide: all screens, microphone and navigation |
+| `src/components/AidWalk.tsx` | The 3D walk through all aids |
+| `src/app/` | Pages: guide, How it works, All aids, Help, Results |
+| `public/fr/` | Guide clips, aid photos and illustrations |
+| `docs/lighthouse/` | Lighthouse reports, before and after the speed fixes |
 
-## Learn More
+## Privacy
 
-To learn more about Next.js, take a look at the following resources:
+Nothing typed into the request form is sent or stored. The test log keeps only screen names and times, in the browser's localStorage.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vercel
