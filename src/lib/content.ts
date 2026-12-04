@@ -138,7 +138,7 @@ type Copy = {
   allAids: { kicker: string; title: string; lead: string; back: string; sourceNote: string };
   howItWorks: { kicker: string; title: string; lead: string; steps: { title: string; body: string }[]; start: string; walk: string; noteTitle: string; note: string };
   help: { kicker: string; title: string; lead: string; faq: { q: string; a: string }[]; contactTitle: string; contactBody: string; contact: string };
-  walk: { kicker: string; titleA: string; titleB: string; hint: string; discover: string; back: string; railLabel: string; srNote: string; open: string };
+  walk: { kicker: string; titleA: string; titleB: string; hint: string; discover: string; back: string; railLabel: string; srNote: string; open: string; rooms: Record<"living" | "kitchen" | "hall" | "bedroom" | "study", string> };
   ask: {
     back: string; titleA: string; titleB: string; lead: string; contactLead: string; chose: string; forWhom: string; room: string;
     privacy: string; name: string; phone: string; phonePlaceholder: string; reach: string; call: string; email: string;
@@ -454,9 +454,10 @@ export const COPY: Copy = {
       hint: "Scroll to walk",
       discover: "Discover",
       back: "←  Back",
-      railLabel: "Jump to a topic",
-      srNote: "A visual walk past every aid. The page All aids lists the same aids as a plain list.",
+      railLabel: "Jump to a room",
+      srNote: "A visual walk through her home, past every aid. The page All aids lists the same aids as a plain list.",
       open: "Take a walk through all aids",
+      rooms: { living: "Living room", kitchen: "Kitchen", hall: "Front door", bedroom: "Bedroom", study: "Keeping in touch" },
     },
     allAids: {
       kicker: "ALL AIDS",

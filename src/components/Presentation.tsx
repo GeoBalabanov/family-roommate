@@ -279,10 +279,10 @@ function SceneWalk() {
     <div className="flex h-full flex-col px-6 pt-6 md:px-12">
       <div className="flex items-end justify-between gap-6">
         <div>
-          <R><Kicker>THE WALK · EVERY AID IN ONE GALLERY</Kicker></R>
+          <R><Kicker>THE WALK · EVERY AID IN HER HOME</Kicker></R>
           <R d={0.1}><p className="font-display mt-2 text-[28px] font-semibold leading-tight md:text-[38px]">Not sure what you&apos;re looking for? <em className="text-teal">Walk with her.</em></p></R>
         </div>
-        <R d={0.3} className="hidden max-w-[300px] text-[14px] font-medium leading-snug text-muted md:block">Scroll inside to walk. Click a framed picture to open that aid. Inspired by Cartier&apos;s “Into the Wild” page.</R>
+        <R d={0.3} className="hidden max-w-[300px] text-[14px] font-medium leading-snug text-muted md:block">Scroll inside to walk through her home. Click an aid in the room to open it. Inspired by Cartier&apos;s “Into the Wild” page.</R>
       </div>
       <R d={0.35} className="mt-4 min-h-0 flex-1 overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(15,51,48,0.18)]">
         <iframe src="/?to=walk&test=0&embed=1" title="The walk through every aid" className="block size-full border-0" />
