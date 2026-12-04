@@ -52,7 +52,7 @@ function usePlayback() {
 }
 
 /** The guide as a looping transparent clip, with its first frame as the still/poster. */
-function GuideClip({ name, w, h, className = "", priority = false }: { name: string; w: number; h: number; className?: string; priority?: boolean }) {
+export function GuideClip({ name, w, h, className = "", priority = false }: { name: string; w: number; h: number; className?: string; priority?: boolean }) {
   const mode = usePlayback();
   const poster = `/fr/${name}-poster.webp`;
   if (mode === "server" || mode === "still") {
@@ -66,7 +66,7 @@ function GuideClip({ name, w, h, className = "", priority = false }: { name: str
 }
 
 /** A looping muted scene clip that fills its (relative) parent; a still with reduced motion. */
-function SceneClip({ name, sizes, priority = false }: { name: string; sizes: string; priority?: boolean }) {
+export function SceneClip({ name, sizes, priority = false }: { name: string; sizes: string; priority?: boolean }) {
   const mode = usePlayback();
   const poster = `/fr/${name}-poster.jpg`;
   if (mode === "server" || mode === "still") {
