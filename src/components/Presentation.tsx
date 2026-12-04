@@ -274,6 +274,23 @@ function SceneYourTurn({ pick, setPick }: { pick: Pick | null; setPick: (p: Pick
   );
 }
 
+function SceneWalk() {
+  return (
+    <div className="flex h-full flex-col px-6 pt-6 md:px-12">
+      <div className="flex items-end justify-between gap-6">
+        <div>
+          <R><Kicker>THE WALK · EVERY AID IN ONE GALLERY</Kicker></R>
+          <R d={0.1}><p className="font-display mt-2 text-[28px] font-semibold leading-tight md:text-[38px]">Not sure what you&apos;re looking for? <em className="text-teal">Walk with her.</em></p></R>
+        </div>
+        <R d={0.3} className="hidden max-w-[300px] text-[14px] font-medium leading-snug text-muted md:block">Scroll inside to walk. Click a framed picture to open that aid. Inspired by Cartier&apos;s “Into the Wild” page.</R>
+      </div>
+      <R d={0.35} className="mt-4 min-h-0 flex-1 overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(15,51,48,0.18)]">
+        <iframe src="/?to=walk&test=0&embed=1" title="The walk through every aid" className="block size-full border-0" />
+      </R>
+    </div>
+  );
+}
+
 function SceneTrust() {
   const tiles = [
     { icon: "🩺", t: "Never medical advice", s: "Medicine questions always go to the care team." },
@@ -466,8 +483,8 @@ function SceneThanks({ answers, request, testing }: { answers: Partial<Record<Ai
 
 /* ---------- the deck ---------- */
 
-const SCENES = ["Title", "What we heard", "The idea", "Concept video", "Your turn", "Trust", "Try it", "Where we are", "Which aids", "Requests & tests", "Thank you"] as const;
-const DARK = new Set([0, 3, 6, 10]);
+const SCENES = ["Title", "What we heard", "The idea", "Concept video", "Your turn", "The walk", "Trust", "Try it", "Where we are", "Which aids", "Requests & tests", "Thank you"] as const;
+const DARK = new Set([0, 3, 7, 11]);
 
 export default function Presentation() {
   const [at, setAt] = useState(0);
@@ -492,8 +509,15 @@ export default function Presentation() {
       if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(at - 1); }
       if (e.key === "f") void document.documentElement.requestFullscreen?.();
     };
+    // The embedded walk forwards its arrow keys here.
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
+      if (e.data?.deck === "next") go(at + 1);
+      if (e.data?.deck === "prev") go(at - 1);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("message", onMessage);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("message", onMessage); };
   }, [at, go]);
 
   const cycle = (id: AidId) => setAnswers((a) => {
@@ -510,11 +534,12 @@ export default function Presentation() {
       case 2: return <SceneIdea />;
       case 3: return <SceneVideo />;
       case 4: return <SceneYourTurn pick={pick} setPick={setPick} />;
-      case 5: return <SceneTrust />;
-      case 6: return <SceneTryIt />;
-      case 7: return <SceneProgress />;
-      case 8: return <SceneAids answers={answers} setAnswer={cycle} />;
-      case 9: return <SceneRequests request={request} setRequest={setRequest} testing={testing} setTesting={setTesting} />;
+      case 5: return <SceneWalk />;
+      case 6: return <SceneTrust />;
+      case 7: return <SceneTryIt />;
+      case 8: return <SceneProgress />;
+      case 9: return <SceneAids answers={answers} setAnswer={cycle} />;
+      case 10: return <SceneRequests request={request} setRequest={setRequest} testing={testing} setTesting={setTesting} />;
       default: return <SceneThanks answers={answers} request={request} testing={testing} />;
     }
   })();

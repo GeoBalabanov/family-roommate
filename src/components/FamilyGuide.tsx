@@ -167,7 +167,7 @@ function getRecognition(): (new () => Recognition) | null {
 
 const noSubscribe = () => () => {};
 
-/** Leave the "?to=care" entry link once the visitor moves on, keeping other parameters (like ?test=0). */
+/** Leave the "?to=care" / "?to=walk" entry link once the visitor moves on, keeping other parameters (like ?test=0). */
 function dropCareParam() {
   const url = new URL(window.location.href);
   if (!url.searchParams.has("to")) return;
@@ -193,7 +193,21 @@ export function FamilyGuide() {
   const [history, setHistory] = useState<Screen[]>([]);
   // Links from the other pages ("Care team") open the guide straight on the contact screen: /?to=care
   const viaCare = params.get("to") === "care" && screen === "welcome" && history.length === 0;
-  const shown: Screen = viaCare ? "ask" : screen;
+  // ...and /?to=walk opens the walk through all aids (used inside the Vitalis presentation).
+  const viaWalk = params.get("to") === "walk" && screen === "welcome" && history.length === 0;
+  const shown: Screen = viaCare ? "ask" : viaWalk ? "walk" : screen;
+  // Inside the presentation (?embed=1), arrow keys still move the slides instead of getting stuck here.
+  const embedded = params.get("embed") === "1";
+  useEffect(() => {
+    if (!embedded) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        window.parent.postMessage({ deck: e.key === "ArrowRight" ? "next" : "prev" }, window.location.origin);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [embedded]);
   const [said, setSaid] = useState("");
   const [topic, setTopic] = useState<TopicId>("forgetting");
   const [aid, setAid] = useState<AidId>("tessa");
@@ -241,7 +255,7 @@ export function FamilyGuide() {
   const go = (next: Screen, note?: string) => {
     markNavigated();
     dropCareParam();
-    setHistory((h) => [...h, screen]);
+    setHistory((h) => [...h, shown]);
     setScreen(next);
     setPlaying(false);
     setTogether(false);
@@ -779,7 +793,7 @@ export function FamilyGuide() {
 
   return (
     <div className={`relative min-h-screen overflow-x-clip ${dark ? "bg-gradient-to-b from-teal-dark to-teal" : "bg-cream"}`}>
-      {screen !== "walk" && (
+      {shown !== "walk" && (
         <Nav dark={dark} onHome={restart}
           onCareTeam={() => { setAskReason("contact"); go("ask", "nav: care team"); }} />
       )}
