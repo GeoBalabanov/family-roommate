@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens from the Figma prototype "Vitalis Guide for Family – Prototype 6" */
+@theme {
+  --color-cream: #fbf7f2;
+  --color-ink: #172121;
+  --color-teal: #1e6f6b;
+  --color-teal-dark: #0f4c48;
+  --color-teal-light: #6bb8a8;
+  --color-muted: #5e6966;
+  --color-mint: #eaf4ef;
+  --color-mint-strong: #d7f0e6;
+  --color-coral: #e3614a;
+  --color-coral-light: #f08a6e;
+  --color-gold: #f5c76b;
+  --color-gold-dark: #8a6318;
+  --color-sand: #edebe5;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fraunces in the design uses SOFT 0, WONK 1 */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "WONK" 1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.94); opacity: 1; }
+  100% { transform: scale(1.06); opacity: 0.4; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Only screens reached by navigating animate in; the first screen paints immediately. */
+[data-nav] .screen-enter {
+  animation: fade-up 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
