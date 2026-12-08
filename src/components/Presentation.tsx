@@ -329,6 +329,42 @@ function SceneTryIt() {
   );
 }
 
+function ScenePrototypes() {
+  const protos = [
+    { url: "https://prototype-1-brown.vercel.app/", name: "Family walk", s: "Walk through her day, room by room, and find what makes it easier." },
+    { url: "https://vitalis-prototype.vercel.app/", name: "Innovation assistant", s: "Say in your own words what your loved one struggles with." },
+  ];
+  return (
+    <div className="flex h-full flex-col justify-center px-8 md:px-20">
+      <R><Kicker>MORE PROTOTYPES</Kicker></R>
+      <R d={0.1}><Title className="md:text-[52px]!">Two more ideas,<br /><em className="text-teal">live to try.</em></Title></R>
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {protos.map((p, i) => (
+          <R key={p.url} d={0.35 + i * 0.15} className="overflow-hidden rounded-[24px] bg-white shadow-[0_20px_50px_rgba(15,51,48,0.12)]">
+            {/* browser bar */}
+            <div className="flex items-center gap-3 border-b border-ink/5 px-4 py-2.5">
+              <span className="flex gap-1.5" aria-hidden><i className="size-2.5 rounded-full bg-[#ff5f57]" /><i className="size-2.5 rounded-full bg-[#febc2e]" /><i className="size-2.5 rounded-full bg-[#28c840]" /></span>
+              <span className="flex-1 truncate rounded-full bg-cream px-3 py-1 text-center text-[12px] font-semibold text-muted">{p.url.replace("https://", "").replace(/\/$/, "")}</span>
+            </div>
+            {/* the live site, drawn at twice the size and scaled down so it shows its desktop layout */}
+            <div className="relative aspect-[16/10] overflow-hidden bg-cream">
+              <iframe src={p.url} title={`${p.name} prototype`} loading="lazy"
+                className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0" />
+            </div>
+            <div className="flex items-center justify-between gap-4 px-5 py-4">
+              <div>
+                <p className="text-[18px] font-bold">{p.name}</p>
+                <p className="mt-0.5 text-[14px] font-medium leading-snug text-muted">{p.s}</p>
+              </div>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-full bg-teal px-5 py-2.5 text-[15px] font-bold text-white transition hover:scale-[1.03]">Open ↗</a>
+            </div>
+          </R>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SceneProgress() {
   const steps = [
     { t: "Research", s: "Interviews with residents and care workers", done: true },
@@ -434,8 +470,8 @@ function SceneThanks({ request, testing }: { request: string | null; testing: st
 
 /* ---------- the deck ---------- */
 
-const SCENES = ["Title", "What we heard", "The idea", "Concept video", "Your turn", "The walk", "Trust", "Try it", "Where we are", "Requests & tests", "Thank you"] as const;
-const DARK = new Set([0, 3, 7, 10]);
+const SCENES = ["Title", "What we heard", "The idea", "Concept video", "Your turn", "The walk", "Trust", "Try it", "Prototypes", "Where we are", "Requests & tests", "Thank you"] as const;
+const DARK = new Set([0, 3, 7, 11]);
 
 export default function Presentation() {
   const [at, setAt] = useState(0);
@@ -480,8 +516,9 @@ export default function Presentation() {
       case 5: return <SceneWalk />;
       case 6: return <SceneTrust />;
       case 7: return <SceneTryIt />;
-      case 8: return <SceneProgress />;
-      case 9: return <SceneRequests request={request} setRequest={setRequest} testing={testing} setTesting={setTesting} />;
+      case 8: return <ScenePrototypes />;
+      case 9: return <SceneProgress />;
+      case 10: return <SceneRequests request={request} setRequest={setRequest} testing={testing} setTesting={setTesting} />;
       default: return <SceneThanks request={request} testing={testing} />;
     }
   })();
