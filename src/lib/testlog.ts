@@ -1,5 +1,5 @@
 /**
- * Test mode (always on; open the site with ?test=0 to hide it). Records when each screen is reached during a pilot test,
+ * Test mode (off by default; open the site with ?test=1 to show it). Records when each screen is reached during a pilot test,
  * so the quality criteria can be measured from the session instead of guessed:
  *  - Arranging: screens from the suggestions to "sent" (target: 3 steps or fewer)
  *  - Time to the first suggestion, time on the demonstration, total time

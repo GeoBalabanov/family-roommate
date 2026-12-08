@@ -13,7 +13,7 @@ Family members of Vitalis residents say (or type) what is hard for their loved o
 - **18 aids:** 3 from Vitalis (Tessa, Medido, dementia calendar) and 15 aid types from the [Vilans Hulpmiddelenwijzer](https://www.hulpmiddelenwijzer.nl/), rewritten in English. Aids Vitalis has not confirmed are marked "Ask the care team".
 - **Safe by design:** medical questions are never answered; they go to the care team.
 - **The walk:** scroll through her home (living room, kitchen, front door, bedroom, a corner for keeping in touch); every aid is an object in a room that you can click. Inspired by Cartier's "Into the Wild" page and feedback from Stan.
-- **Test mode:** a built-in panel records which screens a participant reaches and when, to measure the project's quality criteria. Results are on `/results`. Add `?test=0` to the URL to hide the panel.
+- **Test mode:** a built-in panel records which screens a participant reaches and when, to measure the project's quality criteria. Results are on `/results`. It is hidden by default: add `?test=1` to the URL to show it.
 
 ## Run it
 

@@ -167,7 +167,7 @@ function getRecognition(): (new () => Recognition) | null {
 
 const noSubscribe = () => () => {};
 
-/** Leave the "?to=care" / "?to=walk" entry link once the visitor moves on, keeping other parameters (like ?test=0). */
+/** Leave the "?to=care" / "?to=walk" entry link once the visitor moves on, keeping other parameters (like ?test=1). */
 function dropCareParam() {
   const url = new URL(window.location.href);
   if (!url.searchParams.has("to")) return;
@@ -181,12 +181,12 @@ function markNavigated() {
 }
 
 export function FamilyGuide() {
-  // Read the URL (?test=0 hides the test panel) and browser support without setting state in an effect.
+  // Read the URL (?test=1 shows the test panel) and browser support without setting state in an effect.
   const search = useSyncExternalStore(noSubscribe, () => window.location.search, () => "");
   const voiceSupported = useSyncExternalStore(noSubscribe, () => !!getRecognition(), () => true);
   const params = new URLSearchParams(search);
-  // The test panel is always on, so pilot tests can start straight from the live site.
-  const testMode = params.get("test") !== "0";
+  // The test panel is hidden on the public site; open it with ?test=1 for a pilot test.
+  const testMode = params.get("test") === "1";
 
   const lang = "en";
   const [screen, setScreen] = useState<Screen>("welcome");
