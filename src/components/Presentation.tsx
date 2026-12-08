@@ -14,7 +14,6 @@ import { GuideClip, SceneClip } from "./FamilyGuide";
  */
 
 type Pick = TopicId | "medical";
-type AidAnswer = "offers" | "not";
 
 const SITE = "https://family-roommate.vercel.app";
 
@@ -40,7 +39,6 @@ const TEST_OPTIONS = [
   "Not in December",
 ];
 
-const ALL_AIDS = Object.keys(AIDS) as AidId[];
 
 /* ---------- small animation helpers ---------- */
 
@@ -358,46 +356,6 @@ function SceneProgress() {
   );
 }
 
-function SceneAids({ answers, setAnswer }: { answers: Partial<Record<AidId, AidAnswer>>; setAnswer: (id: AidId) => void }) {
-  const offers = ALL_AIDS.filter((id) => answers[id] === "offers").length;
-  const not = ALL_AIDS.filter((id) => answers[id] === "not").length;
-  return (
-    <div className="flex h-full flex-col justify-center px-8 py-8 md:px-20">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <R><Kicker>QUESTION 1 FOR VITALIS</Kicker></R>
-          <R d={0.1}><Title className="md:text-[52px]!">Which of these does<br /><em className="text-teal">Vitalis offer?</em></Title></R>
-        </div>
-        <R d={0.3} className="max-w-[360px] text-[15px] font-medium leading-relaxed text-muted">
-          Tap once for <b className="text-teal">offered</b>, twice for <b className="text-coral">not offered</b>. 15 of these come from the Vilans Hulpmiddelenwijzer, not from Vitalis.
-          <span className="mt-2 block font-bold text-ink">{offers} offered · {not} not offered · {ALL_AIDS.length - offers - not} open</span>
-        </R>
-      </div>
-      <div className="mt-7 grid grid-cols-3 gap-2.5 md:grid-cols-6">
-        {ALL_AIDS.map((id, i) => {
-          const a = answers[id];
-          return (
-            <R key={id} d={0.3 + i * 0.04}>
-              <button type="button" onClick={() => setAnswer(id)} aria-pressed={!!a}
-                className={`relative block w-full overflow-hidden rounded-[18px] bg-white text-left shadow-[0_8px_20px_rgba(15,51,48,0.07)] transition hover:-translate-y-0.5 ${a === "offers" ? "ring-[3px] ring-teal" : a === "not" ? "opacity-45 ring-[3px] ring-coral" : ""}`}>
-                <span className="relative block aspect-[16/10]">
-                  <Image src={`/fr/walk/${id}.webp`} alt="" fill sizes="200px" className="object-cover" />
-                  {a && (
-                    <span className={`absolute right-2 top-2 flex size-8 items-center justify-center rounded-full text-[16px] font-bold text-white [animation:pop_0.35s_ease-out_both] ${a === "offers" ? "bg-teal" : "bg-coral"}`}>
-                      {a === "offers" ? "✓" : "✕"}
-                    </span>
-                  )}
-                </span>
-                <span className="block px-3 py-2 text-[13px] font-bold leading-tight">{COPY.aid[id].name}</span>
-              </button>
-            </R>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 function Options({ options, value, onPick, d }: { options: string[]; value: string | null; onPick: (v: string) => void; d: number }) {
   return (
     <div className="mt-5 grid gap-2.5">
@@ -421,12 +379,12 @@ function SceneRequests({ request, setRequest, testing, setTesting }: {
     <div className="flex h-full flex-col justify-center px-8 md:px-20">
       <div className="grid gap-12 md:grid-cols-2">
         <div>
-          <R><Kicker>QUESTION 2 FOR VITALIS</Kicker></R>
+          <R><Kicker>QUESTION 1 FOR VITALIS</Kicker></R>
           <R d={0.1}><p className="font-display mt-3 text-[34px] font-semibold leading-tight md:text-[42px]">When a family asks to try an aid, <em className="text-teal">who should get it?</em></p></R>
           <Options options={REQUEST_OPTIONS} value={request} onPick={setRequest} d={0.4} />
         </div>
         <div>
-          <R d={0.2}><Kicker>QUESTION 3 FOR VITALIS</Kicker></R>
+          <R d={0.2}><Kicker>QUESTION 2 FOR VITALIS</Kicker></R>
           <R d={0.3}><p className="font-display mt-3 text-[34px] font-semibold leading-tight md:text-[42px]">Can we test with <em className="text-teal">five families</em>, 14–18 December?</p></R>
           <Options options={TEST_OPTIONS} value={testing} onPick={setTesting} d={0.6} />
           <R d={1.0}><p className="mt-5 text-[15px] font-medium leading-relaxed text-muted">We measure whether they can explain an aid within a minute, ask for it in three steps or fewer, and whether the resident still feels she can choose.</p></R>
@@ -436,25 +394,19 @@ function SceneRequests({ request, setRequest, testing, setTesting }: {
   );
 }
 
-function summaryText(answers: Partial<Record<AidId, AidAnswer>>, request: string | null, testing: string | null) {
-  const names = (k: AidAnswer) => ALL_AIDS.filter((id) => answers[id] === k).map((id) => COPY.aid[id].name);
-  const open = ALL_AIDS.filter((id) => !answers[id]).map((id) => COPY.aid[id].name);
+function summaryText(request: string | null, testing: string | null) {
   return [
     "Vitalis meeting · 8 December 2026 · Family Roommate",
     "",
-    `Vitalis offers: ${names("offers").join(", ") || "-"}`,
-    `Not offered: ${names("not").join(", ") || "-"}`,
-    `Still open: ${open.join(", ") || "-"}`,
     `Requests should go to: ${request ?? "-"}`,
     `Testing 14-18 December: ${testing ?? "-"}`,
   ].join("\n");
 }
 
-function SceneThanks({ answers, request, testing }: { answers: Partial<Record<AidId, AidAnswer>>; request: string | null; testing: string | null }) {
+function SceneThanks({ request, testing }: { request: string | null; testing: string | null }) {
   const [copied, setCopied] = useState(false);
-  const offered = ALL_AIDS.filter((id) => answers[id] === "offers");
   const copy = async () => {
-    await navigator.clipboard.writeText(summaryText(answers, request, testing));
+    await navigator.clipboard.writeText(summaryText(request, testing));
     setCopied(true);
   };
   return (
@@ -463,7 +415,6 @@ function SceneThanks({ answers, request, testing }: { answers: Partial<Record<Ai
         <R><Kicker light>THANK YOU</Kicker></R>
         <R d={0.1}><Title light>What we take<br /><em className="text-gold">home today.</em></Title></R>
         <R d={0.4} className="mt-8 grid gap-3 text-[17px] font-medium text-white/90">
-          <p><b className="text-white">Aids Vitalis offers:</b> {offered.length ? offered.map((id) => COPY.aid[id].name).join(", ") : "not answered yet"}</p>
           <p><b className="text-white">Requests go to:</b> {request ?? "not answered yet"}</p>
           <p><b className="text-white">Testing in December:</b> {testing ?? "not answered yet"}</p>
         </R>
@@ -483,14 +434,13 @@ function SceneThanks({ answers, request, testing }: { answers: Partial<Record<Ai
 
 /* ---------- the deck ---------- */
 
-const SCENES = ["Title", "What we heard", "The idea", "Concept video", "Your turn", "The walk", "Trust", "Try it", "Where we are", "Which aids", "Requests & tests", "Thank you"] as const;
-const DARK = new Set([0, 3, 7, 11]);
+const SCENES = ["Title", "What we heard", "The idea", "Concept video", "Your turn", "The walk", "Trust", "Try it", "Where we are", "Requests & tests", "Thank you"] as const;
+const DARK = new Set([0, 3, 7, 10]);
 
 export default function Presentation() {
   const [at, setAt] = useState(0);
   const [dir, setDir] = useState(1);
   const [pick, setPick] = useState<Pick | null>(null);
-  const [answers, setAnswers] = useState<Partial<Record<AidId, AidAnswer>>>({});
   const [request, setRequest] = useState<string | null>(null);
   const [testing, setTesting] = useState<string | null>(null);
 
@@ -520,13 +470,6 @@ export default function Presentation() {
     return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("message", onMessage); };
   }, [at, go]);
 
-  const cycle = (id: AidId) => setAnswers((a) => {
-    const next: AidAnswer | undefined = !a[id] ? "offers" : a[id] === "offers" ? "not" : undefined;
-    const copy = { ...a };
-    if (next) copy[id] = next; else delete copy[id];
-    return copy;
-  });
-
   const scene = (() => {
     switch (at) {
       case 0: return <SceneTitle />;
@@ -538,9 +481,8 @@ export default function Presentation() {
       case 6: return <SceneTrust />;
       case 7: return <SceneTryIt />;
       case 8: return <SceneProgress />;
-      case 9: return <SceneAids answers={answers} setAnswer={cycle} />;
-      case 10: return <SceneRequests request={request} setRequest={setRequest} testing={testing} setTesting={setTesting} />;
-      default: return <SceneThanks answers={answers} request={request} testing={testing} />;
+      case 9: return <SceneRequests request={request} setRequest={setRequest} testing={testing} setTesting={setTesting} />;
+      default: return <SceneThanks request={request} testing={testing} />;
     }
   })();
   const dark = DARK.has(at);
